@@ -4,6 +4,7 @@
  */
 package tarea02pspsemaphorehilos;
 
+import java.io.File;
 import java.util.concurrent.Semaphore;
 
 /**
@@ -24,18 +25,25 @@ public class Tarea02pspSemaphoreHilos {
 
         Semaphore semaphore = new Semaphore(MAX_PERMISOS);
 
-        for (int i = 0; i < MAX_ESCRITORES; i++) {
-            Escritor e = new Escritor("ESCRITOR " + i, semaphore);
-            e.start();
+        File f = new File("paises.txt");
+        String[] paises = {"Italia", "Francia", "Portugal", "Inglaterra"};
 
-        }
-         for (int i = 0; i < MAX_LECTORES; i++) {
-            Lector l = new Lector("LECTOR " + i, semaphore);
+        for (int i = 0; i < MAX_LECTORES; i++) {
+            Lector l = new Lector("LECTOR " + (i + 1), semaphore, paises[i], f);
             l.start();
 
         }
-        
-        
+        // Países que añadirán los escritores.
+        String[] paisesEscritores = {"Noruega", "Holanda", "Inglaterra"};
+
+        // Capitales correspondientes a cada país.
+        String[] capitales = {"Oslo", "Amsterdam", "Londres"};
+        for (int i = 0; i < MAX_ESCRITORES; i++) {
+            Escritor e = new Escritor("ESCRITOR " + (i + 1), semaphore, paisesEscritores[i], capitales[i], f);
+            e.start();
+
+        }
+
     }
 
 }
