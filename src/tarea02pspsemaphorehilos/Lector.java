@@ -11,23 +11,40 @@ import java.util.concurrent.Semaphore;
  *
  * @author Patricia
  */
-public class Lector {
+
+
+public class Lector extends  Thread{
+    private static final int PERMISOS_LECTOR = 1;
     private Semaphore semaphore;
 
-    public Lector(Semaphore semaphore) {
-        this.semaphore = semaphore;
+    public Lector( String nombre ,Semaphore s) {
+        super(nombre);//recoge nombre del extens
+        this.semaphore = s;
     }
-     public void run(){
-    
-        System.out.println("El Hilo "+ Thread.currentThread().getName()+"esta leyendo");
-        
+     @Override
+public void run() {
+
+    System.out.println(getName() + " está intentando leer");
+
+    try {
+        semaphore.acquire(PERMISOS_LECTOR);
+
         try {
+            System.out.println(getName() + " está leyendo");
+
             sleep(300);
-        } catch (InterruptedException ex) {
-           ex.getMessage();
+
+        } finally {
+            semaphore.release(PERMISOS_LECTOR);
         }
-        System.out.println("El Hilo "+Thread.currentThread().getName()+ "ha terminado de leer.");
+
+        System.out.println(getName() + " ha terminado de leer.");
+
+    } catch (InterruptedException ex) {
+        System.out.println(getName() + " ha sido interrumpido.");
+     
     }
+}
     
   
 }
